@@ -21,15 +21,26 @@ script_re = re.compile(
 )
 
 # Files currently being rendered, to detect include() cycles
-_render_stack = []
+_render_stack: list[str] = []
+
+# Names always present in an insert's namespace; include() parameters cannot shadow them
+RESERVED_NAMES = {"soup", "include", "params", "__file__"}
 
 
-def render_file(filepath):
-    """Execute python inserts in an html file and return the rendered html text."""
+def render_file(filepath, params=None):
+    """Execute python inserts in an html file and return the rendered html text.
+
+    params are made available to the inserts of this file: both as
+    individual variables and as the `params` dict (for defaults via .get()).
+    """
     filepath = os.path.abspath(filepath)
     if filepath in _render_stack:
         chain = " -> ".join(_render_stack + [filepath])
         raise RecursionError(f"Circular include: {chain}")
+    params = dict(params or {})
+    reserved = RESERVED_NAMES & params.keys()
+    if reserved:
+        raise ValueError(f"Parameter names {sorted(reserved)} are reserved (in include of {filepath})")
     _render_stack.append(filepath)
     try:
         with open(filepath, encoding="utf-8") as f:
@@ -40,15 +51,16 @@ def render_file(filepath):
         soup = BeautifulSoup(source, "html.parser")
         basedir = os.path.dirname(filepath)
 
-        def include(filename):
+        def include(filename, **inc_params):
             # Paths are relative to the file that calls include()
             included = os.path.normpath(os.path.join(basedir, filename))
-            html = render_file(included)
+            html = render_file(included, inc_params)
             return html, BeautifulSoup(html, "html.parser")
 
         # Shared namespace for all inserts of this file;
         # included files get their own namespace (fresh call to render_file)
-        namespace = {"soup": soup, "include": include, "__file__": filepath}
+        namespace = {"soup": soup, "include": include, "__file__": filepath, "params": params}
+        namespace.update(params)
 
         chunk_no = 0
 
@@ -79,10 +91,7 @@ def build_site(srcdir, outdir):
 
     for root, dirs, files in os.walk(srcdir):
         # Skip _includes, hidden dirs and the output dir itself
-        dirs[:] = [d for d in dirs
-                   if d != INCLUDES_DIR
-                   and not d.startswith('.')
-                   and os.path.join(root, d) != outdir]
+        dirs[:] = [d for d in dirs if d != INCLUDES_DIR and not d.startswith('.') and os.path.join(root, d) != outdir]
         target_root = os.path.join(outdir, os.path.relpath(root, srcdir))
         os.makedirs(target_root, exist_ok=True)
         for name in files:
