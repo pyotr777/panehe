@@ -9,7 +9,7 @@ import textwrap
 
 from bs4 import BeautifulSoup
 
-version = "0.3.0"
+version = "0.3.1"
 description = f"Build a static site from a directory of HTML files with Python inserts. {sys.argv[0]} version {version}"
 
 # Directory whose files are only for include(), never copied to the output
@@ -24,7 +24,7 @@ script_re = re.compile(
 _render_stack: list[str] = []
 
 # Names always present in an insert's namespace; include() parameters cannot shadow them
-RESERVED_NAMES = {"soup", "include", "params", "__file__"}
+RESERVED_NAMES = {"soup", "include", "params", "__file__", "page_file"}
 
 
 def render_file(filepath, params=None):
@@ -59,7 +59,9 @@ def render_file(filepath, params=None):
 
         # Shared namespace for all inserts of this file;
         # included files get their own namespace (fresh call to render_file)
-        namespace = {"soup": soup, "include": include, "__file__": filepath, "params": params}
+        # page_file is the top-level page being rendered (the same in all
+        # includes), so an included template can compute paths relative to it
+        namespace = {"soup": soup, "include": include, "__file__": filepath, "params": params, "page_file": _render_stack[0]}
         namespace.update(params)
 
         chunk_no = 0
