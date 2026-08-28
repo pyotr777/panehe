@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A second post</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="icon" href="../../img/favicon.svg">
+</head>
+<body>
+<script type="text/python">
+html, soup = include("../../_include/header.html", root="../../", title="A second post")
+print(html)
+</script>
+
+<main>
+  <p>The home page's post list did not name this file anywhere &mdash; it
+  found it with <code>glob</code> over <code>posts/*</code> at build time,
+  then called <code>include()</code> on it just to read back its
+  <code>&lt;title&gt;</code>. Add another folder under <code>posts/</code> and
+  it shows up on the home page without editing anything else.</p>
+</main>
+
+<script type="text/python">
+html, soup = include("../../_include/footer.html")
+print(html)
+</script>
+</body>
+</html>

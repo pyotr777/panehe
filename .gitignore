@@ -1,4 +1,14 @@
-*
-*.*
-!.gitignore
-!*.py
+# OS / editor junk
+.DS_Store
+.vscode/
+.claude/
+_*.*
+
+# Python
+__pycache__/
+*.pyc
+.mypy_cache/
+
+# Personal sites built with this tool, kept out of the public repo
+/surfing/
+/digitarium/

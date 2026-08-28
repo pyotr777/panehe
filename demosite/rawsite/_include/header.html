@@ -1,0 +1,18 @@
+<script type="text/python">
+# Site chrome, shared by every page. `root` tells this template (and the
+# ones it includes) how many directories deep the current page lives, so
+# links resolve correctly no matter where a page including this one sits.
+root = params.get("root", "")
+title = params.get("title", "Demo site")  # params.get() supplies a default
+
+# A nested include(): header.html includes nav.html, and passes `root`
+# straight through. Parameters flow through as many include() levels deep
+# as a template chooses to forward them.
+html, soup = include("nav.html", root=root)
+
+print('<header>')
+print(f'  <a class="brand" href="{root}index.html">demosite</a>')
+print(html)
+print(f'  <h1>{title}</h1>')
+print('</header>')
+</script>

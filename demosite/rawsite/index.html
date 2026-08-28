@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>demosite — Home</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="img/favicon.svg">
+</head>
+<body>
+
+<h1>
+  <script type="text/python">
+    print(soup.title.text)
+  </script>
+</h1>  
+<script type="text/python">
+html, soup = include("_include/header.html", root="", title="A minimal builder demo")
+print(html)
+</script>
+
+<main>
+  <p>This is <code>demosite</code>, the smallest example that exercises every
+  core feature of <code>parser.py</code>: templates included with parameters,
+  includes nested inside includes, and build-time Python that reads other
+  rendered pages to assemble a list.</p>
+
+  <p>Build it with:</p>
+  <pre>python parser.py demosite/rawsite -o demosite/site</pre>
+
+
+  <h2>Posts</h2>
+  <ul>
+    <script type="text/python">
+    import glob
+    import os
+
+    posts_dir = os.path.join(os.path.dirname(__file__), "posts")
+    for post_dir in sorted(glob.glob(os.path.join(posts_dir, "*"))):
+        slug = os.path.basename(post_dir)
+        rel = f"posts/{slug}/index.html"
+        # include() renders the post and hands back its parsed soup, so we
+        # can pull the title out of the rendered page instead of hard-coding
+        # it here -- the list stays correct as posts are added or renamed.
+        post_html, post_soup = include(rel)
+        print(f'    <li><a href="{rel}">{post_soup.title.string}</a></li>')
+    </script>
+  </ul>
+</main>
+
+<script type="text/python">
+html, soup = include("_include/footer.html")
+print(html)
+</script>
+</body>
+</html>

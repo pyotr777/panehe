@@ -1,0 +1,8 @@
+<script type="text/python">
+root = params.get("root", "")
+links = [("index.html", "Home"), ("about.html", "About")]
+print('<nav>')
+for href, label in links:
+    print(f'  <a href="{root}{href}">{label}</a>')
+print('</nav>')
+</script>

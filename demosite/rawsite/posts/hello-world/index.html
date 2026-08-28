@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello, builder!</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="icon" href="../../img/favicon.svg">
+</head>
+<body>
+<script type="text/python">
+html, soup = include("../../_include/header.html", root="../../", title="Hello, builder!")
+print(html)
+</script>
+
+<main>
+  <p>This page lives two directories below the site root, at
+  <code>posts/hello-world/index.html</code>. <code>include()</code> resolves
+  paths relative to the file calling it, so from here the shared templates
+  are reached with <code>../../_include/...</code>, and the nav links above
+  needed <code>root="../../"</code> to still point at the right place.</p>
+
+  <p><code>__file__</code> and <code>page_file</code> are equal here, since this
+  page is the one actually being built. They differ inside an included
+  template like <code>_include/footer.html</code>, which reads
+  <code>page_file</code> to print the current page's file name below,
+  regardless of which page included it.</p>
+</main>
+
+<script type="text/python">
+html, soup = include("../../_include/footer.html")
+print(html)
+</script>
+</body>
+</html>

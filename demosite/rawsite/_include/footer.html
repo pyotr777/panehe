@@ -1,0 +1,12 @@
+<script type="text/python">
+import os
+from datetime import date
+
+# __file__ is this template; page_file is the top-level page currently
+# being built -- the two differ whenever a template is reached through an
+# include(), which is normally.
+print('<footer>')
+print(f'  <p>Built by <a href="https://github.com/">builder</a>'
+      f' from <code>{os.path.basename(page_file)}</code> on {date.today().isoformat()}.</p>')
+print('</footer>')
+</script>
