@@ -1,8 +1,8 @@
-# builder
+# <имярек>
 
 A small static site generator. It walks a source directory, and for every `.html` file, runs any `<script type="text/python">` blocks it contains, replacing each one with what it printed. Everything else — CSS, images, any other file type — is copied to the output unchanged. 
 
-The inserted Python is plain Python: no template language, no special syntax to learn beyond `include()` for reading other files.
+The inserted Python is plain Python: no template language, no special syntax to learn beyond `include()` for including rendered files.
 
 ## Install
 
@@ -10,7 +10,7 @@ The inserted Python is plain Python: no template language, no special syntax to 
 pip install -r requirements.txt
 ```
 
-Needs Python 3 and BeautifulSoup 4, nothing else.
+Needs Python 3.9+ and BeautifulSoup 4, nothing else.
 
 ## Usage
 
@@ -72,7 +72,6 @@ print(f"<title>{soup.title.string}</title>")
 
 Renders another file and splices in its output, as shown above.
 
-
 * `params`
 
 The parameters this file was included with. Available two ways at once: as a plain variable, and inside `params`.
@@ -81,10 +80,9 @@ The parameters this file was included with. Available two ways at once: as a pla
 <script type="text/python">
 # this file was included as include("card.html", title="Hello")
 print(title)            # "Hello"
-print(params.get("title", "Untitled"))  # also "Hello"
+print(params.get("title", "default title"))  # also "Hello"
 </script>
 ```
-
 
 * `__file__`
 
@@ -104,19 +102,25 @@ import os
 print(f"<!-- part of building {os.path.basename(page_file)} -->")
 ```
 
+**Reserved names:** `soup, include, params, __file__, page_file`. These five names are reserved: an `include()` call can't use these as a parameter name — doing so raises a `ValueError`.
+
+### A note on trust
+
+Inserts run as plain, unsandboxed Python. Building a site with <имярек> means executing whatever code is in its `.html` files. Only use with a `rawsite` you trust.
+
 ## Philosophy
 
 The main principle of this tool is *the ease of use*. Three rules this tool tries not to break:
 
 1. **It is easy to start — nothing new to learn.** Only HTML and Python (CSS and JavaScript to your liking) — languages you already know, not a dialect invented for this tool. There is no shortcode syntax, no template language, no component model, no tag library to memorise.
 2. **The site is easy to maintain — nothing to install or configure.** One script, one dependency. No config file, no themes, no plugin system, no build cache. 
-3. **The code is easy to understand — no transformation, no intermediate format.** What you print is what ends up in the browser. There's no Markdown-to-HTML step, no special character escapes or substitutions, no compiled template layer standing between your source and the result — reading the source tells you what the page does.
+3. **The code is easy to understand — no transformation, no intermediate format.** What you write is what ends up in the browser. There's no Markdown-to-HTML step, no special character escapes or substitutions, no compiled template layer standing between your source and the result — reading the source tells you what the page does.
 
 Together, these rules pick a different trade-off than Hugo, Jekyll, Eleventy, or Astro do. Each of those tools is more capable — asset pipelines, incremental builds, huge theme ecosystems — but that capability comes bundled with a templating language of its own (Liquid, Go templates, Nunjucks, JSX-like components), a toolchain to install and maintain (Ruby and gems, a Go binary, Node and npm), and a translation step from the template language into HTML. This tool isn't trying to compete on features; it exists for the case where you don't need any of those features, and the fastest way to build a website is to write HTML directly and drop into Python exactly where something needs to be computed or automated.
 
-## The tool and AI
+## <имярек> and AI
 
-*("builder" is a placeholder name, to be replaced.)*
+*(<имярек>, to be replaced.)*
 
 Every general-purpose LLM-based AI tool already knows HTML, Python, JavaScript and CSS. That means an AI assistant needs exactly as little to learn as a human does: no framework-specific documentation to read,  no example project to reverse-engineer — a short README (this file) is enough. It also removes a common failure mode: nothing here to confuse with a similar-but-different template syntax (Liquid vs. Go templates vs. JSX), and no plugin API surface to look up or misremember. Because the source is never compiled into an intermediate representation, a change can be verified exactly as a human would — run the build, read the resulting HTML, and see exactly what came out.
 
