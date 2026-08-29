@@ -3,6 +3,8 @@
 .vscode/
 .claude/
 _*.*
+*.psd
+*.ai
 
 # Python
 __pycache__/
