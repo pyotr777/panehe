@@ -9,11 +9,7 @@
 </head>
 <body>
 
-<h1>
-  <script type="text/python">
-    print(soup.title.text)
-  </script>
-</h1>  
+
 <script type="text/python">
 html, soup = include("_include/header.html", root="", title="A minimal builder demo")
 print(html)
@@ -52,5 +48,6 @@ print(html)
 html, soup = include("_include/footer.html")
 print(html)
 </script>
+
 </body>
 </html>

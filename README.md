@@ -120,7 +120,7 @@ The main principle of this tool is *the ease of use*. Three rules this tool trie
 
 Together, these rules pick a different trade-off than Hugo, Jekyll, Eleventy, or Astro do. Each of those tools is more capable — asset pipelines, incremental builds, huge theme ecosystems — but that capability comes bundled with a templating language of its own to learn (Go templates, Liquid, Nunjucks or one of a dozen other engines, JSX-like components) and a translation step from the template language into HTML. Most of them also come with a toolchain to install and maintain — Ruby and gems for Jekyll, Node and npm for Eleventy and Astro. Hugo ships as a single self-contained binary, but it still asks you to learn Go templates before you can use it. This tool isn't trying to compete on features; it exists for the case where you don't need any of those features, and the fastest way to build a website is to write HTML directly and drop into Python exactly where something needs to be computed or automated.
 
-![Panehe logo](panehe_large.png)
+![Panehe logo](logo/panehe_large.png)
 
 ## The name
 
@@ -132,5 +132,8 @@ Every general-purpose LLM-based AI tool already knows HTML, Python, JavaScript a
 
 ## Status
 
-Personal tool, `v0.3.1`. No license file yet — ask before reusing.
+Personal tool, `v0.3.1`.
 
+## License
+
+Copyright 2026 Peter Bryzgalov. Panehe is licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
