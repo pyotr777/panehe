@@ -1,9 +1,9 @@
-# demosite
+# Panehe demo site
 
-The smallest example that exercises every core feature of `parser.py`.
+The smallest example that exercises every core feature of Panehe.
 
 ```
-python parser.py demosite/rawsite -o demosite/site
+python panehe.py demosite/rawsite -o demosite/site
 ```
 
 `rawsite/` is the source; `site/` is the build output (also committed, so you

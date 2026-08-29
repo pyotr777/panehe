@@ -1,8 +1,12 @@
-# <имярек>
+# Panehe
 
-A small static site generator. It walks a source directory, and for every `.html` file, runs any `<script type="text/python">` blocks it contains, replacing each one with what it printed. Everything else — CSS, images, any other file type — is copied to the output unchanged. 
+Panehe is a small static site generator. It walks a source directory, and for every `.html` file, runs any `<script type="text/python">` blocks it contains, replacing each one with what it printed. Everything else — CSS, images, any other file type — is copied to the output unchanged. 
 
 The inserted Python is plain Python: no template language, no special syntax to learn beyond `include()` for including rendered files.
+
+### The name
+
+*Panehe* is a Māori word for a small stone adze or hatchet. It appears in the whakataukī (proverb) *“He panehe toki, ka tū te tangitangi kai”* — “A small axe well used brings plenty of food”: a small, simple tool can produce substantial results when applied well. That is the idea behind Panehe: it does what is needed to build the site, and nothing more.
 
 ## Install
 
@@ -15,13 +19,13 @@ Needs Python 3.9+ and BeautifulSoup 4, nothing else.
 ## Usage
 
 ```
-python parser.py <source-dir> -o <output-dir>
+python panehe.py <source-dir> -o <output-dir>
 ```
 
 See [`demosite/`](demosite/) for a small worked example, or run it directly:
 
 ```
-python parser.py demosite/rawsite -o demosite/site
+python panehe.py demosite/rawsite -o demosite/site
 ```
 
 ## How it works
@@ -106,7 +110,7 @@ print(f"<!-- part of building {os.path.basename(page_file)} -->")
 
 ### A note on trust
 
-Inserts run as plain, unsandboxed Python. Building a site with <имярек> means executing whatever code is in its `.html` files. Only use with a `rawsite` you trust.
+Inserts run as plain, unsandboxed Python. Building a site with Panehe means executing whatever code is in its `.html` files. **Only use with a `rawsite` you trust.**
 
 ## Philosophy
 
@@ -118,9 +122,7 @@ The main principle of this tool is *the ease of use*. Three rules this tool trie
 
 Together, these rules pick a different trade-off than Hugo, Jekyll, Eleventy, or Astro do. Each of those tools is more capable — asset pipelines, incremental builds, huge theme ecosystems — but that capability comes bundled with a templating language of its own (Liquid, Go templates, Nunjucks, JSX-like components), a toolchain to install and maintain (Ruby and gems, a Go binary, Node and npm), and a translation step from the template language into HTML. This tool isn't trying to compete on features; it exists for the case where you don't need any of those features, and the fastest way to build a website is to write HTML directly and drop into Python exactly where something needs to be computed or automated.
 
-## <имярек> and AI
-
-*(<имярек>, to be replaced.)*
+## Panehe and AI
 
 Every general-purpose LLM-based AI tool already knows HTML, Python, JavaScript and CSS. That means an AI assistant needs exactly as little to learn as a human does: no framework-specific documentation to read,  no example project to reverse-engineer — a short README (this file) is enough. It also removes a common failure mode: nothing here to confuse with a similar-but-different template syntax (Liquid vs. Go templates vs. JSX), and no plugin API surface to look up or misremember. Because the source is never compiled into an intermediate representation, a change can be verified exactly as a human would — run the build, read the resulting HTML, and see exactly what came out.
 

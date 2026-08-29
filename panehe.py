@@ -1,3 +1,5 @@
+"""Panehe static site generator."""
+
 import argparse
 import contextlib
 import io
