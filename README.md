@@ -1,9 +1,10 @@
 # Panehe
 
-Panehe is a small static site generator. It walks a source directory, and for every `.html` file, runs any `<script type="text/python">` blocks it contains, replacing each one with what it printed. Everything else — CSS, images, any other file type — is copied to the output unchanged. 
+Panehe is a minimal static site generator (SSG) for people who know HTML and Python and don't want to learn anything else. Pages are plain HTML with embedded Python: no template language, no config file, and only one dependency (BeautifulSoup). It works well with AI assistants, which already know both languages.
 
-The inserted Python is plain Python: no template language, no special syntax to learn beyond `include()` for including rendered files.
+The source directory is easy to understand because it mirrors the built site: every page sits at the same path it will have in the output. The only addition is an optional `_include/` folder for headers, footers and other shared parts.
 
+For every `.html` file, Panehe runs each `<script type="text/python">` block and replaces it with whatever the block prints. The only Panehe-specific function is `include()`, which renders another file and inserts its output. All other files (CSS, images, and so on) are copied unchanged.
 
 ## Install
 
@@ -103,7 +104,7 @@ import os
 print(f"<!-- part of building {os.path.basename(page_file)} -->")
 ```
 
-**Reserved names:** `soup, include, params, __file__, page_file`. These five names are reserved: an `include()` call can't use these as a parameter name — doing so raises a `ValueError`.
+**Reserved names:** `soup, include, params, __file__, page_file`. Using one as an `include()` parameter raises a `ValueError`.
 
 ### A note on trust
 
@@ -112,7 +113,7 @@ Inserts run as plain, unsandboxed Python. Building a site with Panehe means exec
 
 ## Philosophy
 
-The main principle of this tool is *the ease of use*. Three rules this tool tries not to break:
+The main principle of this tool is *ease of use*. Three rules this tool tries not to break:
 
 1. **It is easy to start — nothing new to learn.** Only HTML and Python (CSS and JavaScript to your liking) — languages you already know, not a dialect invented for this tool. There is no shortcode syntax, no template language, no component model, no tag library to memorise.
 2. **The site is easy to maintain — nothing to install or configure.** One script, one dependency. No config file, no themes, no plugin system, no build cache. 
